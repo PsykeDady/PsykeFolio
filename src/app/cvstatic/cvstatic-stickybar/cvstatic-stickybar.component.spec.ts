@@ -3,7 +3,8 @@ import { CardsService } from '../../../services/cards.service';
 import { CVStaticStickyBar } from './cvstatic-stickybar.component';
 
 describe('CVStaticStickyBar', () => {
-  const bar = new CVStaticStickyBar(new CardsService());
+  const service = new CardsService();
+  const bar = new CVStaticStickyBar(service);
   const card = new Card('Esperienze Lavorative', 'fa fa-briefcase', []);
 
   const addCardElement = (id: string, top: number): HTMLElement => {
@@ -24,6 +25,10 @@ describe('CVStaticStickyBar', () => {
     vi.restoreAllMocks();
   });
 
+  it('builds the DOM id of a card', () => {
+    expect(bar.cardId(card)).toBe('card-Esperienze-Lavorative');
+  });
+
   it('scrolls to the absolute card position in a single jump', () => {
     addCardElement('card-Esperienze-Lavorative', 500);
     setScrollY(200);
@@ -38,7 +43,7 @@ describe('CVStaticStickyBar', () => {
   it('subtracts the sticky navbar height from the target position', () => {
     addCardElement('card-Esperienze-Lavorative', 500);
     const nav = document.createElement('nav');
-    nav.className = 'navbar sticky-top';
+    nav.className = 'cv-nav';
     Object.defineProperty(nav, 'offsetHeight', { value: 60 });
     document.body.appendChild(nav);
     const scrollTo = vi.spyOn(window, 'scrollTo').mockImplementation(() => {});
@@ -63,5 +68,21 @@ describe('CVStaticStickyBar', () => {
     bar.scrollToCard(card);
 
     expect(scrollTo).not.toHaveBeenCalled();
+  });
+
+  it('scrolls back to the top when the brand is clicked', () => {
+    setScrollY(2400);
+    const scrollTo = vi.spyOn(window, 'scrollTo').mockImplementation(() => {});
+    const event = new MouseEvent('click', { cancelable: true });
+
+    bar.scrollToTop(event);
+
+    expect(event.defaultPrevented).toBe(true);
+    expect(scrollTo).toHaveBeenCalledWith({ top: 0, behavior: 'smooth' });
+  });
+
+  it('survives environments without IntersectionObserver', () => {
+    expect(() => bar.ngOnInit()).not.toThrow();
+    expect(bar.activeId()).toBeNull();
   });
 });

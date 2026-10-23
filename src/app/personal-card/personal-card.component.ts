@@ -10,8 +10,12 @@ import { PersonalCardInfo } from './personal-card-info/personal-card-info.compon
         styleUrl:'./personal-card.component.css'
 })
 export class PersonalCard{
-	
-	@Input()
-	card:Card=new Card("","",[]); 
+
+        @Input()
+        card:Card=new Card("","",[]); 
+
+        get cardId():string{
+                return `card-${this.card.title.split(' ').join('-')}`
+        }
 
 }

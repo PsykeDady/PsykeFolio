@@ -1,4 +1,4 @@
-import { NgFor, NgIf } from "@angular/common";
+import { NgFor } from "@angular/common";
 import { Component } from "@angular/core";
 import { Card } from "../../model/card.model";
 import { CardsService } from "../../services/cards.service";
@@ -10,7 +10,7 @@ import { PersonalCard } from "../personal-card/personal-card.component";
 
 @Component({
         selector:"cvstatic",
-        imports:[NgFor, NgIf, CVStaticHeader, CVStaticStickyBar, CvStaticQrcodeComponent, PersonalCard],
+        imports:[NgFor, CVStaticHeader, CVStaticStickyBar, CvStaticQrcodeComponent, PersonalCard],
         templateUrl:"./cvstatic.component.html",
         styleUrls:["./cvstatic.component.css"]
 }) export class CVStatic {

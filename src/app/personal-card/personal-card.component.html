@@ -1,15 +1,7 @@
-<div id="card-{{card.title.split(' ').join('-')}}" class="container-fluid">
-
-	<div class="row mb-2">
-		<div id="cardheader" class="col-12 text-center ">
-			<legend class="m-0">{{card.title}}</legend>
-		</div>
-	</div>
-	<div class="row">
-		<div class="col-12">
-			<personal-card-info
-				[personalData]="card.personal_data"
-			></personal-card-info>
-		</div>
-	</div>
-</div>
+<section class="section-card" [id]="cardId">
+	<header class="card-head">
+		<span class="icon-badge {{card.icon}}" aria-hidden="true"></span>
+		<h2 class="section-title">{{card.title}}</h2>
+	</header>
+	<personal-card-info [personalData]="card.personal_data"></personal-card-info>
+</section>

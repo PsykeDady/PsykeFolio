@@ -1,4 +1,37 @@
-.chain{
-	border-right: 3px var(--secondary-color) none;
+.cards{
+	max-width:72rem;
+	margin:0 auto;
+	padding:1.5rem 1.25rem 3rem;
 }
 
+.cards > *{
+	display:block;
+	margin-bottom:1.25rem;
+	break-inside:avoid;
+}
+
+@media (min-width:1200px){
+	.cards{
+		column-count:2;
+		column-gap:1.25rem;
+	}
+}
+
+@media print{
+	.cards{
+		column-count:auto;
+		column-gap:normal;
+		max-width:none;
+		padding:0;
+	}
+
+	.cards > *{
+		margin-bottom:0;
+		break-after:page;
+		break-inside:auto;
+	}
+
+	.cards > *:last-child{
+		break-after:auto;
+	}
+}

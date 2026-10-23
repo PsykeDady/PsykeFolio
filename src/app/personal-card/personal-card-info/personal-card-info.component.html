@@ -1,94 +1,42 @@
-<div class="container-fluid">
-	<div class="row align-items-center">
-		<div 
-			class="col-10 offset-1 offset-md-0" 
-			*ngFor="let data of personalData; let indice=index"
-			[ngClass]="{
-				'col-md-6 small':data.personal.halfcolumn
-			}"
+<div class="info">
+	<ng-container *ngFor="let data of personalData; let indice=index">
+		<div class="page-break-after-always" *ngIf="data==PersonalData.PBREAK"></div>
+		<hr class="info-sep" *ngIf="data==PersonalData.H_SEP">
+		<div
+			class="info-row"
+			*ngIf="data!=PersonalData.H_SEP && data!=PersonalData.PBREAK"
+			[class.half]="data.personal.halfcolumn"
+			[class.row-label]="data.personal.type==='label'"
+			[class.row-chip]="data.personal.type==='hobby'"
+			[class.row-sep]="data.personal.type==='range'"
 		>
-			<div *ngIf="data==PersonalData.PBREAK" class="page-break-after-always"></div>
-			<div class="container m-0 p-0" *ngIf="data!=PersonalData.H_SEP&&data!=PersonalData.PBREAK">
-				<div class="row align-items-center">
-					<div 
-						class="col-12 col-md-{{data.personal.halfcolumn?4:3}}"
-						[ngClass]="{'rangebox p-3 mb-2':data.personal.type=='range'}"
-						[ngSwitch]="data.personal.type"
-					>	
-						<div class="text-wrap text-center fw-bolder fs-5 text-border-light" *ngSwitchCase="'range'">{{data.personal.key}}</div>
-						<div class="" *ngSwitchCase="'label'"></div>
-						<strong *ngSwitchCase='"skill"' class="small tolist">{{data.personal.key}}  </strong>
-						<strong *ngSwitchCase='"hobby"' class="small"></strong>
-						<strong class="small text-muted" *ngSwitchDefault>{{data.personal.key}}  </strong>
-					</div>
-					<div 
-						class="col-12 col-md-9 text-start overflow-hidden col-md-{{data.personal.halfcolumn?8:9}}"
-					>
-						<div class="container-fluid">
-							<div class="row">
-								<div class="col" [ngSwitch]="data.personal.type??''">
-									<a *ngSwitchCase="'link'" 	href="https://{{data.personal.value}}">{{(data.personal.others?.[0])??data.personal.value}}</a>
-									<a *ngSwitchCase="'email'" 	href="mailto:{{data.personal.value}}">{{(data.personal.others?.[0])??data.personal.value}}</a>
-									<a *ngSwitchCase="'tel'" 	href="tel:{{data.personal.value}}">{{(data.personal.others?.[0])??data.personal.value}}</a>
-									<div class="border-bottom border-muted small text-muted fw-bold m-2 text-center" *ngSwitchCase="'label'">{{data.personal.value}}</div>
-									<span *ngSwitchCase="'range'">
-										<div class="container">
-											<div class="row justify-content-center align-items-center">
-												<div class="col-12">
-													<div class="container-fluid" *ngIf='data.personal.others; else simple'>
-														<div class="row justify-content-center align-items-center g-2" >
-															<div class="col fw-bolder" [innerHtml]="data.personal.value|markdown">
-																
-															</div>
-														</div>
-														<div class="row justify-content-center align-items-center g-2">
-															<div class="col text-decoration-underline text-muted small">
-																{{data.personal.others_label??'Attività svolte:'}}
-															</div>
-														</div>
-														<div class="row justify-content-center align-items-center g-2">
-															<div class="col">
-																<ul>
-																	<li *ngFor="let activity of data.personal.others"
-																		[innerHTML]="' '+activity| markdown"
-																	>
-
-																	</li>
-																</ul>
-															</div>
-														</div>
-													</div>
-													<ng-template #simple>
-														<p class="p-4 m-auto" [innerHtml]="data.personal.value | markdown"></p>
-													</ng-template>
-												</div>
-											</div>
-											<div *ngIf="indice<personalData.length-1" class="row justify-content-center align-items-center">
-												<div class="d-none d-md-block text-muted"><hr></div>
-											</div>
-											<div class="p-2 d-md-none"><br></div>
-										</div>
-									</span>
-									<div *ngSwitchCase="'skill'">
-										<div class="container-fluid m-1 p-1">
-											<div class="row">
-												<div class="col-12 col-md-10 col-xl-12 text-center rounded text-white"
-													[ngStyle]='generateLinear(data.personal.value)'
-												>{{percentinfo(data.personal.value)|level}}</div>
-											</div>
-										</div>
-									</div>	
-									<div class="small fw-bold m-2 hobbyvalue" *ngSwitchCase="'hobby'" [innerHTML]="data.personal.value| markdown"></div>
-									<span *ngSwitchDefault
-										[innerHtml]="data.personal.value|markdown"
-									></span>			
-								</div>
-							</div>
-						</div>
-					</div>
-				</div>
+			<div class="info-key" [ngSwitch]="data.personal.type??''">
+				<span class="year-range" *ngSwitchCase="'range'">{{data.personal.key}}</span>
+				<span class="skill-name" *ngSwitchCase="'skill'">{{data.personal.key}}</span>
+				<span class="muted-label" *ngSwitchCase="'label'">{{data.personal.key}}</span>
+				<span class="muted-label" *ngSwitchDefault>{{data.personal.key}}</span>
 			</div>
-			<hr class="text-muted col-10 offset-1" *ngIf="data==PersonalData.H_SEP">
+			<div class="info-value" [ngSwitch]="data.personal.type??''">
+				<a *ngSwitchCase="'link'" href="https://{{data.personal.value}}">{{(data.personal.others?.[0])??data.personal.value}}</a>
+				<a *ngSwitchCase="'email'" href="mailto:{{data.personal.value}}">{{(data.personal.others?.[0])??data.personal.value}}</a>
+				<a *ngSwitchCase="'tel'" href="tel:{{data.personal.value}}">{{(data.personal.others?.[0])??data.personal.value}}</a>
+				<p class="value-label" *ngSwitchCase="'label'">{{data.personal.value}}</p>
+				<ng-container *ngSwitchCase="'range'">
+					<p class="range-title" [innerHtml]="data.personal.value|markdown"></p>
+					<ng-container *ngIf="data.personal.others">
+						<p class="muted-label range-sub">{{data.personal.others_label??'Attività svolte:'}}</p>
+						<ul class="activity-list">
+							<li *ngFor="let activity of data.personal.others" [innerHtml]="activity|markdown"></li>
+						</ul>
+					</ng-container>
+				</ng-container>
+				<div class="skill" *ngSwitchCase="'skill'">
+					<div class="skill-track" [style.--level]="percentinfo(data.personal.value)+'%'"></div>
+					<span class="skill-level">{{percentinfo(data.personal.value)|level}}</span>
+				</div>
+				<span class="chip" *ngSwitchCase="'hobby'" [innerHtml]="data.personal.value|markdown"></span>
+				<span *ngSwitchDefault [innerHtml]="data.personal.value|markdown"></span>
+			</div>
 		</div>
-	</div>
+	</ng-container>
 </div>

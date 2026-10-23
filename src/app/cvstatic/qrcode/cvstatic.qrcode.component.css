@@ -1,9 +1,37 @@
 .printstack{
-	display: none;		
+	display:none;
 }
 
-@media print {
+@media print{
 	.printstack{
-		display: block;
+		display:block;
+		margin-top:.75rem;
+	}
+
+	.qr-card{
+		display:flex;
+		align-items:center;
+		gap:1rem;
+		max-width:24rem;
+		margin:0 auto;
+		padding:.75rem 1rem;
+		border:1px solid var(--border-color);
+		border-radius:var(--radius-md);
+	}
+
+	.qr-img{
+		width:4.5rem;
+		height:4.5rem;
+	}
+
+	.qr-text{
+		color:var(--muted-color);
+		font-family:var(--font-mono);
+		font-size:.6875rem;
+		line-height:1.5;
+	}
+
+	.qr-text p{
+		margin:0;
 	}
 }

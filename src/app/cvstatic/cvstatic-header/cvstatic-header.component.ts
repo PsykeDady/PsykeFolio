@@ -1,15 +1,13 @@
+import { NgFor } from "@angular/common";
 import { Component, OnInit } from "@angular/core";
 import { PersonalData } from "../../../model/personal-data.model";
 import { PersonalDataService } from "../../../services/personal-data.service";
 
-import { CVStaticHeaderDesktop } from "./cvstatic-header-desktop/cvstatic-header-desktop.component";
-import { CVStaticHeaderMobile } from "./cvstatic-header-mobile/cvstatic-header-mobile.component";
-
 @Component({
         selector:"cvstatic-header",
-        imports:[CVStaticHeaderDesktop, CVStaticHeaderMobile],
+        imports:[NgFor],
         templateUrl:"./cvstatic-header.component.html",
-        styleUrls:["./cvstatic-header.component.css"]
+        styleUrl:"./cvstatic-header.component.css"
 }) export class CVStaticHeader implements OnInit {
 	updated:string="23/10/2026"
 	name:string="";

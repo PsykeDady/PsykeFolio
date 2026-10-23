@@ -1,30 +1,22 @@
-<nav class="navbar navbar-expand sticky-top m-2 rounded text-border noprint">
-	<div class="container-fluid">
-		<a href="" class="navbar-brand text-blur">CV</a>
+<nav class="cv-nav noprint" aria-label="Sezioni del curriculum">
+	<div class="cv-nav-inner">
+		<a href="#" class="cv-nav-brand" (click)="scrollToTop($event)">CV</a>
 
-		<ul class="navbar-nav me-auto">
-			<li class="nav-item mtooltip" *ngFor="let card of cardsService.cards; let indice=index"
-				(click)="scrollToCard(card)"
-			>
-				<span *ngIf="indice>0">
-					<span class="d-none d-xl-inline really-small">
-						{{card.title}}
-					</span>
-					<span class="d-xl-none m-1">
-						<span class="{{card.icon}} text-border-light">
-	
-						</span> 
-					</span>
-					<span class="me-1 small" *ngIf="indice<cardsService.cards.length-1">
-						|
-					</span>
-					<span class="mtooltiptext">
-						{{card.title}}
-					</span>
-				</span>
+		<ul class="cv-nav-list">
+			<li class="navtip" *ngFor="let card of cardsService.cards; let indice=index">
+				<button *ngIf="indice>0"
+					type="button"
+					class="cv-nav-item"
+					[class.active]="activeId()===cardId(card)"
+					[attr.aria-label]="card.title"
+					[attr.aria-current]="activeId()===cardId(card)?'true':null"
+					(click)="scrollToCard(card)"
+				>
+					<span class="{{card.icon}}" aria-hidden="true"></span>
+					<span class="cv-nav-label">{{card.title}}</span>
+				</button>
+				<span class="navtip-bubble" *ngIf="indice>0" aria-hidden="true">{{card.title}}</span>
 			</li>
 		</ul>
-		<div class="d-flex float-end fa fa-search small">
-		</div>
 	</div>
 </nav>

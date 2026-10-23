@@ -1,16 +1,16 @@
-<div class="d-none d-md-block">
-	<cvstatic-header-desktop
-		[personal_data]="personal_data"
-		[updated]="updated"
-		[name]="name"
-		[description]="description"
-	></cvstatic-header-desktop>
-</div>
-<div class="d-md-none">
-	<cvstatic-header-mobile
-		[personal_data]="personal_data"
-		[updated]="updated"
-		[name]="name"
-		[description]="description"
-	></cvstatic-header-mobile>
-</div>
+<header class="hero">
+	<div class="hero-inner">
+		<img src="assets/propic" class="hero-photo" alt="Foto di {{name}}">
+		<div class="hero-body">
+			<h1 class="hero-name">{{name}}</h1>
+			<p class="hero-role">{{description}}</p>
+			<dl class="hero-facts">
+				<div class="hero-fact" *ngFor="let dato of personal_data">
+					<dt class="muted-label">{{dato.personal.key}}</dt>
+					<dd>{{dato.personal.value}}</dd>
+				</div>
+			</dl>
+		</div>
+	</div>
+	<p class="hero-updated text-xs">Aggiornato: {{updated}}</p>
+</header>

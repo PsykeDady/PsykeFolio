@@ -1,4 +1,23 @@
-#cardheader{
-	background-color: var(--secondary-dark-color);
-	color:var(--bg-color)
+:host{
+	display:block;
+}
+
+.card-head{
+	display:flex;
+	align-items:center;
+	gap:.75rem;
+	margin-bottom:1rem;
+	padding-bottom:.75rem;
+	border-bottom:1px solid var(--border-color);
+}
+
+@media print{
+	:host{
+		break-inside:auto;
+	}
+
+	.card-head{
+		margin-bottom:.5rem;
+		padding-bottom:.4rem;
+	}
 }
