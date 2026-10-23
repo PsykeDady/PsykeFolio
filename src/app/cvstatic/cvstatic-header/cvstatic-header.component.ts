@@ -11,7 +11,7 @@ import { CVStaticHeaderMobile } from "./cvstatic-header-mobile/cvstatic-header-m
         templateUrl:"./cvstatic-header.component.html",
         styleUrls:["./cvstatic-header.component.css"]
 }) export class CVStaticHeader implements OnInit {
-	updated:string="29/03/2023"
+	updated:string="23/10/2026"
 	name:string="";
 	description:string="";
 	personal_data:PersonalData[]=[]; 

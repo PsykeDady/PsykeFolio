@@ -17,7 +17,7 @@ export class CardsService {
 			new PersonalData({key:"Telegram",value:"t.me/PsykeDady", type:"link",halfcolumn:true}),
 			PersonalData.EMPTY,
 			new PersonalData({key:"Stato attuale",value:"Stato attuale",type:"label"}),
-			new PersonalData({key:"Attuale Occupazione",value:"*Sviluppatore Junior Fullstack* presso **MOVEO**"}),
+			new PersonalData({key:"Attuale Occupazione",value:"*Full Stack Developer* presso **Brainy Labs**"}),
 			new PersonalData({key:"Livello di istruzione",value:"*Laurea Triennale* in **Ingegneria Informatica** presso **Unical**"}),
 		]),
 		new Card("Istruzione", "fa fa-book",[
@@ -38,7 +38,8 @@ export class CardsService {
 			new PersonalData({key:"2016 - 2022",value:StringConstant.LAUREAM, type:"range"}),
 		]),
 		new Card("Esperienze Lavorative", "fa fa-briefcase",[
-			new PersonalData({key:"2021 - in corso", value:StringConstant.MOVEO, type:"range", others: StringConstant.MOVEO_OTHERS}),
+			new PersonalData({key:"2023 - in corso", value:StringConstant.BRAINYLABS, type:"range", others: StringConstant.BRAINYLABS_OTHERS}),
+			new PersonalData({key:"2021 - 2023", value:StringConstant.MOVEO, type:"range", others: StringConstant.MOVEO_OTHERS}),
 			new PersonalData({key:"2020 - 2021", value:StringConstant.PCCUBE, type:"range", others: StringConstant.PCCUBE_OTHERS}),
 			new PersonalData({key:"Altre esperienze lavorative", value:"Altre esperienze lavorative", type:"label"}),
 			new PersonalData({key:"2017 - 2018", value:StringConstant.FORESTAINCANTATA, type:"range", others: StringConstant.FORESTAINCANTATA_OTHERS}),

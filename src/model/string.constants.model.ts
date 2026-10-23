@@ -22,6 +22,16 @@ export class StringConstant {
 		"Bugfix minori reactjs",
 		"Bugfix minori html + jsp"
 	]
+	public static readonly BRAINYLABS:string=`Lavoro presso azienda “Brainy Labs” come Full Stack Developer da novembre 2023`
+	public static readonly BRAINYLABS_OTHERS:string[]=[
+		"Sviluppo backend con Spring e Quarkus",
+		"Sviluppo e deploy su AWS",
+		"Monitoraggio e osservabilità con Datadog",
+		"Prompting AI e integrazione di modelli LLM",
+		"Gestione del team di sviluppo",
+		"Sviluppo di bot Discord",
+		"Sviluppo Node.js con npm"
+	]
 	public static readonly MOVEO:string=`Lavoro presso azienda “MOVEO” come Junior Developer`
 	public static readonly MOVEO_OTHERS:string[]=[
 		"Sviluppatore Java BE (Java 8 e Java 11)",

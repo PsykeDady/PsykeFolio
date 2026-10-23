@@ -24,7 +24,7 @@ Imports are **relative** (`../../model/...`); `baseUrl` removed (TS 6 deprecates
 - `app.config.ts`: root providers (bootstrap config)
 - `app.component.spec.ts`: renders full tree, asserts name + first card
 - `cvstatic/cvstatic.component.ts`: reads `CardsService.cards`
-- `cvstatic-header.component.ts`: extracts `name`/`description` from PersonalDataService, rest→`personal_data`; `updated="29/03/2023"` HARDCODED
+- `cvstatic-header.component.ts`: extracts `name`/`description` from PersonalDataService, rest→`personal_data`; `updated="23/10/2026"` HARDCODED
 - `cvstatic-header.component.html`: desktop `d-none d-md-block` / mobile `d-md-none`
 - `header-desktop` / `header-mobile`: img `assets/propic` (no ext), key/value lists
 - `stickybar`: navbar, click→`scrollToCard()`; **skips index 0** (`*ngIf indice>0`)
