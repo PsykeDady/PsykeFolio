@@ -27,7 +27,7 @@ Imports are **relative** (`../../model/...`); `baseUrl` removed (TS 6 deprecates
 - `cvstatic-header.component.ts`: extracts `name`/`description` from PersonalDataService, rest→`personal_data`; `updated="23/10/2026"` HARDCODED
 - `cvstatic-header.component.html`: desktop `d-none d-md-block` / mobile `d-md-none`
 - `header-desktop` / `header-mobile`: img `assets/propic` (no ext), key/value lists
-- `stickybar`: navbar, click→`scrollToCard()`; **skips index 0** (`*ngIf indice>0`)
+- `stickybar`: navbar, click→`scrollToCard()`; **skips index 0** (`*ngIf indice>0`). Scroll target = `rect.top + scrollY - nav.offsetHeight - 16`, `behavior:"smooth"`, clamped ≥0 (never `rect.top` alone). Spec: `cvstatic-stickybar.component.spec.ts`
 - `qrcode`: footer + `assets/qrcoden.png`; `.printstack` hidden on screen, shown in `@media print`
 - `personal-card`: title (`legend`) + info; DOM id `card-<title spaces→->`
 - `personal-card-info`: CORE render, `ngSwitch` on `type`, skill bars
