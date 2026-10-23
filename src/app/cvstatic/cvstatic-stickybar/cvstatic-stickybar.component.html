@@ -1,22 +1,41 @@
-<nav class="cv-nav noprint" aria-label="Sezioni del curriculum">
-	<div class="cv-nav-inner">
-		<a href="#" class="cv-nav-brand" (click)="scrollToTop($event)">CV</a>
+<nav class="cv-nav noprint" aria-label="Sezioni del curriculum" (document:keydown)="onKeydown($event)">
+        <div class="cv-nav-inner">
+                <a href="#" class="cv-nav-brand" (click)="scrollToTop($event)">CV</a>
 
-		<ul class="cv-nav-list">
-			<li class="navtip" *ngFor="let card of cardsService.cards; let indice=index">
-				<button *ngIf="indice>0"
-					type="button"
-					class="cv-nav-item"
-					[class.active]="activeId()===cardId(card)"
-					[attr.aria-label]="card.title"
-					[attr.aria-current]="activeId()===cardId(card)?'true':null"
-					(click)="scrollToCard(card)"
-				>
-					<span class="{{card.icon}}" aria-hidden="true"></span>
-					<span class="cv-nav-label">{{card.title}}</span>
-				</button>
-				<span class="navtip-bubble" *ngIf="indice>0" aria-hidden="true">{{card.title}}</span>
-			</li>
-		</ul>
-	</div>
+                <ul class="cv-nav-list">
+                        <ng-container *ngFor="let card of cardsService.cards; let indice=index">
+                                <li class="navtip" *ngIf="indice>0 && search.cardVisible(card)">
+                                        <button type="button"
+                                                class="cv-nav-item"
+                                                [class.active]="activeId()===cardId(card)"
+                                                [attr.aria-label]="card.title"
+                                                [attr.aria-current]="activeId()===cardId(card)?'true':null"
+                                                (click)="scrollToCard(card)"
+                                        >
+                                                <span class="{{card.icon}}" aria-hidden="true"></span>
+                                                <span class="cv-nav-label">{{card.title}}</span>
+                                        </button>
+                                        <span class="navtip-bubble" aria-hidden="true">{{card.title}}</span>
+                                </li>
+                        </ng-container>
+                </ul>
+        </div>
+
+        <div class="cv-search">
+                <span class="fa fa-search cv-search-icon" aria-hidden="true"></span>
+                <input #searchBox
+                        type="search"
+                        class="cv-search-input"
+                        placeholder="Cerca nel CV — es. Java, Angular, certificazione"
+                        aria-label="Cerca nel curriculum"
+                        [value]="search.query()"
+                        (input)="onQuery($event)"
+                >
+                <button type="button" class="cv-search-clear" *ngIf="search.isActive()" (click)="clearQuery()" aria-label="Cancella ricerca">
+                        <span class="fa fa-times" aria-hidden="true"></span>
+                </button>
+                <span class="cv-search-count" *ngIf="search.isActive()" aria-live="polite">
+                        {{search.matchCount()}} {{search.matchCount()===1?'risultato':'risultati'}}
+                </span>
+        </div>
 </nav>

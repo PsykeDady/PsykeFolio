@@ -2,6 +2,12 @@
 <cvstatic-stickybar></cvstatic-stickybar>
 <cvstatic-qrcode></cvstatic-qrcode>
 <div class="page-break-after-always"></div>
+<p class="no-results" *ngIf="search.isActive() && search.matchCount()===0">
+        Nessun risultato per «{{search.query()}}». Prova con un altro termine.
+</p>
 <main class="cards">
-	<personal-card *ngFor="let card of cards" [card]="card"></personal-card>
+        <personal-card *ngFor="let card of cards"
+                [card]="card"
+                [class.is-filtered-out]="!search.cardVisible(card)"
+        ></personal-card>
 </main>

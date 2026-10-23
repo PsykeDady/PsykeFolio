@@ -10,6 +10,10 @@
 	break-inside:avoid;
 }
 
+.cards > .is-filtered-out{
+	display:none;
+}
+
 @media (min-width:1200px){
 	.cards{
 		column-count:2;
@@ -32,6 +36,27 @@
 	}
 
 	.cards > *:last-child{
-		break-after:auto;
+	        break-after:auto;
 	}
-}
+
+	.cards > .no-print-break{
+	        break-after:auto;
+	}
+	}
+
+	.no-results{
+	max-width:72rem;
+	margin:2rem auto 0;
+	padding:1rem 1.5rem;
+	border:1px dashed var(--border-color);
+	border-radius:var(--radius-md);
+	background:var(--surface);
+	color:var(--muted-color);
+	text-align:center;
+	}
+
+	@media print{
+	.no-results{
+	        display:none;
+	}
+	}

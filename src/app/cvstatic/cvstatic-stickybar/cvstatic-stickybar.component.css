@@ -80,7 +80,8 @@
 }
 
 @media (min-width:1200px){
-	.cv-nav-label{
-		display:inline;
-	}
+        .cv-nav-label{
+                display:inline;
+        }
 }
+

@@ -1,10 +1,13 @@
+import { ElementRef } from '@angular/core';
 import { Card } from '../../../model/card.model';
 import { CardsService } from '../../../services/cards.service';
+import { SearchService } from '../../../services/search.service';
 import { CVStaticStickyBar } from './cvstatic-stickybar.component';
 
 describe('CVStaticStickyBar', () => {
   const service = new CardsService();
-  const bar = new CVStaticStickyBar(service);
+  const search = new SearchService(service);
+  const bar = new CVStaticStickyBar(service, search);
   const card = new Card('Esperienze Lavorative', 'fa fa-briefcase', []);
 
   const addCardElement = (id: string, top: number): HTMLElement => {
@@ -22,6 +25,7 @@ describe('CVStaticStickyBar', () => {
   afterEach(() => {
     document.body.innerHTML = '';
     setScrollY(0);
+    search.clear();
     vi.restoreAllMocks();
   });
 
@@ -84,5 +88,49 @@ describe('CVStaticStickyBar', () => {
   it('survives environments without IntersectionObserver', () => {
     expect(() => bar.ngOnInit()).not.toThrow();
     expect(bar.activeId()).toBeNull();
+  });
+
+  it('forwards the typed text to the search service', () => {
+    const input = document.createElement('input');
+    input.value = 'angular';
+
+    bar.onQuery({ target: input } as unknown as Event);
+
+    expect(search.query()).toBe('angular');
+    expect(search.isActive()).toBe(true);
+  });
+
+  it('clears the query when Escape is pressed', () => {
+    search.setQuery('java');
+
+    bar.onKeydown(new KeyboardEvent('keydown', { key: 'Escape' }));
+
+    expect(search.query()).toBe('');
+    expect(search.isActive()).toBe(false);
+  });
+
+  it('focuses the search box on the slash shortcut', () => {
+    const input = document.createElement('input');
+    document.body.appendChild(input);
+    bar.searchBox = new ElementRef(input);
+
+    bar.onKeydown(new KeyboardEvent('keydown', { key: '/' }));
+
+    expect(document.activeElement).toBe(input);
+  });
+
+  it('ignores the slash shortcut while typing in an input', () => {
+    const input = document.createElement('input');
+    document.body.appendChild(input);
+    const searchBox = document.createElement('input');
+    document.body.appendChild(searchBox);
+    bar.searchBox = new ElementRef(searchBox);
+    const event = new KeyboardEvent('keydown', { key: '/', cancelable: true });
+
+    input.dispatchEvent(event);
+    bar.onKeydown(event);
+
+    expect(event.defaultPrevented).toBe(false);
+    expect(document.activeElement).not.toBe(searchBox);
   });
 });

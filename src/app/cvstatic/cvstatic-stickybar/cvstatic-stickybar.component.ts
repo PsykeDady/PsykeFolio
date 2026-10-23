@@ -1,7 +1,8 @@
 import { NgFor, NgIf } from "@angular/common";
-import { Component, OnDestroy, OnInit, signal } from "@angular/core";
+import { Component, ElementRef, OnDestroy, OnInit, ViewChild, signal } from "@angular/core";
 import { Card } from "../../../model/card.model";
 import { CardsService } from "../../../services/cards.service";
+import { SearchService } from "../../../services/search.service";
 
 @Component({
         selector:"cvstatic-stickybar",
@@ -15,9 +16,12 @@ export class CVStaticStickyBar implements OnInit, OnDestroy {
 
         readonly activeId = signal<string|null>(null);
 
+        @ViewChild("searchBox")
+        searchBox?:ElementRef<HTMLInputElement>;
+
         private observer?: IntersectionObserver;
 
-        constructor(public cardsService : CardsService){
+        constructor(public cardsService : CardsService, public search : SearchService){
 
         }
 
@@ -46,6 +50,33 @@ export class CVStaticStickyBar implements OnInit, OnDestroy {
                 window.scrollTo({top:this.cardTop(cardEl), behavior:this.scrollBehavior()})
         }
 
+        onQuery(event:Event):void{
+                this.search.setQuery((event.target as HTMLInputElement).value)
+        }
+
+        clearQuery():void{
+                this.search.clear()
+                if(this.searchBox!=null){
+                        this.searchBox.nativeElement.value=""
+                }
+        }
+
+        onKeydown(event:KeyboardEvent):void{
+                if(event.key==="Escape"){
+                        this.clearQuery()
+                        return
+                }
+                if(event.key!=="/"){
+                        return
+                }
+                const target = event.target as HTMLElement | null
+                if(target!=null && (target.tagName==="INPUT" || target.tagName==="TEXTAREA")){
+                        return
+                }
+                event.preventDefault()
+                this.searchBox?.nativeElement.focus()
+        }
+
         private cardTop(cardEl:HTMLElement):number{
                 let nav : HTMLElement | null = document.querySelector("nav.cv-nav")
                 let offset : number = (nav?.offsetHeight ?? 0) + CVStaticStickyBar.SCROLL_GAP
@@ -61,19 +92,38 @@ export class CVStaticStickyBar implements OnInit, OnDestroy {
                 if(typeof IntersectionObserver==="undefined"){
                         return;
                 }
+                this.observer?.disconnect()
+                const visible = new Set<HTMLElement>()
+                let line = 0
                 this.observer = new IntersectionObserver((entries)=>{
-                        let best : IntersectionObserverEntry | null = null
                         for(let entry of entries){
-                                if(entry.isIntersecting && (best==null || entry.boundingClientRect.top < best.boundingClientRect.top)){
-                                        best = entry
+                                if(entry.rootBounds!=null){
+                                        line = entry.rootBounds.top
+                                }
+                                if(entry.isIntersecting){
+                                        visible.add(entry.target as HTMLElement)
+                                } else {
+                                        visible.delete(entry.target as HTMLElement)
+                                }
+                        }
+                        let best : HTMLElement | null = null
+                        let bestDistance = Number.POSITIVE_INFINITY
+                        for(let cardEl of visible){
+                                let distance = Math.abs(cardEl.getBoundingClientRect().top - line)
+                                if(distance < bestDistance){
+                                        bestDistance = distance
+                                        best = cardEl
                                 }
                         }
                         if(best!=null){
-                                this.activeId.set(best.target.id)
+                                this.activeId.set(best.id)
                         }
-                }, {rootMargin:"-72px 0px -60% 0px"})
-                for(let card of this.cardsService.cards){
-                        let cardEl : HTMLElement | null = document.getElementById(this.cardId(card))
+                }, {rootMargin:"-100px 0px -60% 0px"})
+                for(let index=0; index<this.cardsService.cards.length; index++){
+                        if(index===0){
+                                continue
+                        }
+                        let cardEl : HTMLElement | null = document.getElementById(this.cardId(this.cardsService.cards[index]))
                         if(cardEl!=null){
                                 this.observer.observe(cardEl)
                         }

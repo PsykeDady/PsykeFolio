@@ -7,7 +7,8 @@ import { PersonalCardInfo } from './personal-card-info/personal-card-info.compon
         selector:"personal-card",
         imports:[PersonalCardInfo],
         templateUrl:'./personal-card.component.html',
-        styleUrl:'./personal-card.component.css'
+        styleUrl:'./personal-card.component.css',
+        host:{'[class.no-print-break]':'!card.printBreakAfter'}
 })
 export class PersonalCard{
 

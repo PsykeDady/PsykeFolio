@@ -4,8 +4,10 @@ export class Card {
 	public constructor(
 		public title:string,
 		public icon:string,
-		public personal_data:PersonalData[]
-	){
+		public personal_data:PersonalData[],
+		public printColumns:number = 1,
+		public printBreakAfter:boolean = true
+		){
 
 	}
 }

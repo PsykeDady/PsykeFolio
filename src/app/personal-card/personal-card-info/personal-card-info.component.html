@@ -1,42 +1,43 @@
-<div class="info">
-	<ng-container *ngFor="let data of personalData; let indice=index">
-		<div class="page-break-after-always" *ngIf="data==PersonalData.PBREAK"></div>
-		<hr class="info-sep" *ngIf="data==PersonalData.H_SEP">
-		<div
-			class="info-row"
-			*ngIf="data!=PersonalData.H_SEP && data!=PersonalData.PBREAK"
-			[class.half]="data.personal.halfcolumn"
-			[class.row-label]="data.personal.type==='label'"
-			[class.row-chip]="data.personal.type==='hobby'"
-			[class.row-sep]="data.personal.type==='range'"
-		>
-			<div class="info-key" [ngSwitch]="data.personal.type??''">
-				<span class="year-range" *ngSwitchCase="'range'">{{data.personal.key}}</span>
-				<span class="skill-name" *ngSwitchCase="'skill'">{{data.personal.key}}</span>
-				<span class="muted-label" *ngSwitchCase="'label'">{{data.personal.key}}</span>
-				<span class="muted-label" *ngSwitchDefault>{{data.personal.key}}</span>
-			</div>
-			<div class="info-value" [ngSwitch]="data.personal.type??''">
-				<a *ngSwitchCase="'link'" href="https://{{data.personal.value}}">{{(data.personal.others?.[0])??data.personal.value}}</a>
-				<a *ngSwitchCase="'email'" href="mailto:{{data.personal.value}}">{{(data.personal.others?.[0])??data.personal.value}}</a>
-				<a *ngSwitchCase="'tel'" href="tel:{{data.personal.value}}">{{(data.personal.others?.[0])??data.personal.value}}</a>
-				<p class="value-label" *ngSwitchCase="'label'">{{data.personal.value}}</p>
-				<ng-container *ngSwitchCase="'range'">
-					<p class="range-title" [innerHtml]="data.personal.value|markdown"></p>
-					<ng-container *ngIf="data.personal.others">
-						<p class="muted-label range-sub">{{data.personal.others_label??'Attività svolte:'}}</p>
-						<ul class="activity-list">
-							<li *ngFor="let activity of data.personal.others" [innerHtml]="activity|markdown"></li>
-						</ul>
-					</ng-container>
-				</ng-container>
-				<div class="skill" *ngSwitchCase="'skill'">
-					<div class="skill-track" [style.--level]="percentinfo(data.personal.value)+'%'"></div>
-					<span class="skill-level">{{percentinfo(data.personal.value)|level}}</span>
-				</div>
-				<span class="chip" *ngSwitchCase="'hobby'" [innerHtml]="data.personal.value|markdown"></span>
-				<span *ngSwitchDefault [innerHtml]="data.personal.value|markdown"></span>
-			</div>
-		</div>
-	</ng-container>
+<div class="info" [class.multi-column]="columns>1" [style.--cols]="columns + ''">
+        <ng-container *ngFor="let data of personalData; let indice=index">
+                <div class="page-break-after-always" *ngIf="data==PersonalData.PBREAK"></div>
+                <hr class="info-sep" *ngIf="data==PersonalData.H_SEP">
+                <div
+                        class="info-row"
+                        *ngIf="data!=PersonalData.H_SEP && data!=PersonalData.PBREAK && search.rowVisible(data, cardTitle)"
+                        [class.half]="data.personal.halfcolumn"
+                        [class.row-label]="data.personal.type==='label'"
+                        [class.row-chip]="data.personal.type==='hobby'"
+                        [class.row-sep]="data.personal.type==='range'"
+                >
+                        <div class="info-key" [ngSwitch]="data.personal.type??''">
+                                <span class="year-range" *ngSwitchCase="'range'" [innerHtml]="data.personal.key|highlight:search.query()"></span>
+                                <span class="skill-name" *ngSwitchCase="'skill'" [innerHtml]="data.personal.key|highlight:search.query()"></span>
+                                <span class="muted-label" *ngSwitchCase="'label'">{{data.personal.key}}</span>
+                                <span class="muted-label" *ngSwitchDefault>{{data.personal.key}}</span>
+                        </div>
+                        <div class="info-value" [ngSwitch]="data.personal.type??''">
+                                <a *ngSwitchCase="'link'" href="https://{{data.personal.value}}">{{(data.personal.others?.[0])??data.personal.value}}</a>
+                                <a *ngSwitchCase="'email'" href="mailto:{{data.personal.value}}">{{(data.personal.others?.[0])??data.personal.value}}</a>
+                                <a *ngSwitchCase="'tel'" href="tel:{{data.personal.value}}">{{(data.personal.others?.[0])??data.personal.value}}</a>
+                                <p class="value-label" *ngSwitchCase="'label'">{{data.personal.value}}</p>
+                                <ng-container *ngSwitchCase="'range'">
+                                        <p class="range-title" [innerHtml]="data.personal.value|highlight:search.query()|markdown"></p>
+                                        <ng-container *ngIf="data.personal.others">
+                                                <p class="muted-label range-sub">{{data.personal.others_label??'Attività svolte:'}}</p>
+                                                <ul class="activity-list">
+                                                        <li *ngFor="let activity of data.personal.others" [innerHtml]="activity|highlight:search.query()|markdown"></li>
+                                                </ul>
+                                        </ng-container>
+                                </ng-container>
+                                <div class="skill" *ngSwitchCase="'skill'">
+                                        <div class="skill-track" [style.--level]="percentinfo(data.personal.value)+'%'"></div>
+                                        <span class="skill-ring" [style.--level]="percentinfo(data.personal.value)+'%'" aria-hidden="true"></span>
+                                        <span class="skill-level">{{percentinfo(data.personal.value)|level}}</span>
+                                </div>
+                                <span class="chip" *ngSwitchCase="'hobby'" [innerHtml]="data.personal.value|highlight:search.query()|markdown"></span>
+                                <span *ngSwitchDefault [innerHtml]="data.personal.value|highlight:search.query()|markdown"></span>
+                        </div>
+                </div>
+        </ng-container>
 </div>

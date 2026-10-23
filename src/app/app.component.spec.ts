@@ -3,12 +3,13 @@ import { TestBed } from '@angular/core/testing';
 import { AppComponent } from './app.component';
 import { CardsService } from '../services/cards.service';
 import { PersonalDataService } from '../services/personal-data.service';
+import { SearchService } from '../services/search.service';
 
 describe('AppComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [AppComponent],
-      providers: [CardsService, PersonalDataService],
+      providers: [CardsService, PersonalDataService, SearchService],
     }).compileComponents();
   });
 

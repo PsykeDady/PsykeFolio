@@ -63,6 +63,22 @@ a:hover{
 	border-radius:4px;
 }
 
+mark{
+	padding:0 .15em;
+	border-radius:3px;
+	background:var(--secondary-light-color);
+	color:var(--secondary-dark-color);
+	font-weight:700;
+}
+
+@media print{
+	mark{
+		background:transparent;
+		color:inherit;
+		font-weight:inherit;
+	}
+}
+
 .codecustom{
 	font-family:var(--font-mono);
 }
@@ -197,6 +213,146 @@ a:hover{
 	transform:translateX(-50%) translateY(0);
 }
 
+/* ===== Ricerca ===== */
+
+cvstatic-stickybar .cv-search{
+	display:flex;
+	align-items:center;
+	gap:.5rem;
+	margin-top:.4rem;
+	padding:.15rem .5rem .15rem .65rem;
+	border:1px solid var(--border-color);
+	border-radius:999px;
+	background:var(--surface-muted);
+	transition:border-color .15s ease, box-shadow .15s ease, background-color .15s ease;
+}
+
+cvstatic-stickybar .cv-search:focus-within{
+	border-color:var(--secondary-color);
+	background:#fff;
+	box-shadow:0 0 0 3px var(--secondary-light-color);
+}
+
+cvstatic-stickybar .cv-search-icon{
+	color:var(--muted-color);
+	font-size:.8rem;
+}
+
+cvstatic-stickybar .cv-search-input{
+	flex:1 1 auto;
+	min-width:0;
+	padding:.3rem 0;
+	border:0;
+	background:transparent;
+	color:var(--fg-color);
+	font:inherit;
+	font-size:.8125rem;
+	outline:none;
+}
+
+cvstatic-stickybar .cv-search-input::placeholder{
+	color:var(--muted-color);
+}
+
+cvstatic-stickybar .cv-search-input::-webkit-search-cancel-button{
+	display:none;
+}
+
+cvstatic-stickybar .cv-search-clear{
+	display:inline-flex;
+	align-items:center;
+	justify-content:center;
+	width:1.4rem;
+	height:1.4rem;
+	border:0;
+	border-radius:50%;
+	background:var(--secondary-light-color);
+	color:var(--secondary-dark-color);
+	font-size:.7rem;
+	cursor:pointer;
+}
+
+cvstatic-stickybar .cv-search-clear:hover{
+	background:var(--secondary-color);
+	color:#fff;
+}
+
+cvstatic-stickybar .cv-search-count{
+	padding-right:.25rem;
+	color:var(--secondary-dark-color);
+	font-size:.75rem;
+	font-weight:600;
+	white-space:nowrap;
+}
+
+/* ===== Skill: indicatore circolare (stampa) ===== */
+
+personal-card-info .skill-ring{
+	display:none;
+	width:.9rem;
+	height:.9rem;
+	border-radius:50%;
+	background:conic-gradient(from -90deg,var(--secondary-color) var(--level,0%),var(--border-color) 0);
+	-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 3px));
+	mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 3px));
+}
+
+@media print{
+	personal-card-info .info.multi-column{
+		display:block;
+		column-count:var(--cols,2);
+		column-gap:1.25rem;
+	}
+
+	personal-card-info .info.multi-column .info-row{
+		display:flex;
+		align-items:center;
+		justify-content:space-between;
+		gap:.5rem;
+		padding:.1rem 0;
+		break-inside:avoid;
+	}
+
+	personal-card-info .info.multi-column .info-key{
+		flex:1 1 auto;
+		min-width:0;
+		font-size:.6875rem;
+		line-height:1.25;
+	}
+
+	personal-card-info .info.multi-column .info-value{
+		display:flex;
+		flex:0 0 auto;
+		align-items:center;
+		gap:.3rem;
+	}
+
+	personal-card-info .info.multi-column .row-label{
+		margin:.4rem 0 .1rem;
+		padding:0;
+		break-after:avoid;
+	}
+
+	personal-card-info .info.multi-column .value-label{
+		margin:0;
+		padding:0;
+		border:0;
+		font-size:.625rem;
+	}
+
+	personal-card-info .info.multi-column .skill-ring{
+		display:inline-block;
+	}
+
+	personal-card-info .info.multi-column .skill-track{
+		display:none;
+	}
+
+	personal-card-info .info.multi-column .skill-level{
+		font-size:.625rem;
+	}
+}
+
 /* ===== Stampa ===== */
 
 *{
@@ -236,6 +392,7 @@ a:hover{
 
 @media print{
 	@page{
+		size:A4 portrait;
 		margin:0;
 	}
 
@@ -254,6 +411,7 @@ a:hover{
 
 	.section-card{
 		padding:1rem;
+		margin-top:.75rem;
 		border-color:#dfe3ee;
 		box-shadow:none;
 		transform:none;

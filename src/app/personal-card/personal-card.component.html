@@ -1,7 +1,11 @@
 <section class="section-card" [id]="cardId">
-	<header class="card-head">
-		<span class="icon-badge {{card.icon}}" aria-hidden="true"></span>
-		<h2 class="section-title">{{card.title}}</h2>
-	</header>
-	<personal-card-info [personalData]="card.personal_data"></personal-card-info>
+        <header class="card-head">
+                <span class="icon-badge {{card.icon}}" aria-hidden="true"></span>
+                <h2 class="section-title">{{card.title}}</h2>
+        </header>
+        <personal-card-info
+                [personalData]="card.personal_data"
+                [cardTitle]="card.title"
+                [columns]="card.printColumns"
+        ></personal-card-info>
 </section>

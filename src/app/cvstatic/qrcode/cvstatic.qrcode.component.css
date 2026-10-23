@@ -5,29 +5,31 @@
 @media print{
 	.printstack{
 		display:block;
-		margin-top:.75rem;
+		margin-top:20.75rem;
 	}
 
 	.qr-card{
 		display:flex;
+		flex-direction:column;
 		align-items:center;
-		gap:1rem;
-		max-width:24rem;
+		gap:.75rem;
+		max-width:26rem;
 		margin:0 auto;
-		padding:.75rem 1rem;
+		padding:1rem 1.5rem;
 		border:1px solid var(--border-color);
 		border-radius:var(--radius-md);
+		text-align:center;
 	}
 
 	.qr-img{
-		width:4.5rem;
-		height:4.5rem;
+		width:7rem;
+		height:7rem;
 	}
 
 	.qr-text{
 		color:var(--muted-color);
 		font-family:var(--font-mono);
-		font-size:.6875rem;
+		font-size:.8125rem;
 		line-height:1.5;
 	}
 
