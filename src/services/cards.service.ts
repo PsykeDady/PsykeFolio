@@ -1,6 +1,6 @@
-import { Card } from "src/model/card.model";
-import { PersonalData } from "src/model/personal-data.model";
-import { StringConstant } from "src/model/string.constants.model";
+import { Card } from "../model/card.model";
+import { PersonalData } from "../model/personal-data.model";
+import { StringConstant } from "../model/string.constants.model";
 
 export class CardsService {
 

@@ -1,10 +1,13 @@
-import { Component, Input } from "@angular/core";
-import { Card } from "src/model/card.model";
+import { Component, Input } from '@angular/core';
+import { Card } from '../../model/card.model';
+
+import { PersonalCardInfo } from './personal-card-info/personal-card-info.component';
 
 @Component({
-	selector:"personal-card",
-	templateUrl:'./personal-card.component.html',
-	styleUrls:['./personal-card.component.css']
+        selector:"personal-card",
+        imports:[PersonalCardInfo],
+        templateUrl:'./personal-card.component.html',
+        styleUrl:'./personal-card.component.css'
 })
 export class PersonalCard{
 	

@@ -1,4 +1,4 @@
-import { PersonalData } from "src/model/personal-data.model";
+import { PersonalData } from "../model/personal-data.model";
 
 export class PersonalDataService {
 	

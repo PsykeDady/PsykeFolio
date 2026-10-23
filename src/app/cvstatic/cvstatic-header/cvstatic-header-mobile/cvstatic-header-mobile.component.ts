@@ -1,10 +1,12 @@
+import { NgFor } from "@angular/common";
 import { Component, Input, OnInit } from "@angular/core";
-import { PersonalData } from "src/model/personal-data.model";
+import { PersonalData } from "../../../../model/personal-data.model";
 
 @Component({
-	selector:"cvstatic-header-mobile",
-	templateUrl:"./cvstatic-header-mobile.component.html",
-	styleUrls:["../cvstatic-header.component.css","./cvstatic-header-mobile.component.css"]
+        selector:"cvstatic-header-mobile",
+        imports:[NgFor],
+        templateUrl:"./cvstatic-header-mobile.component.html",
+        styleUrls:["../cvstatic-header.component.css","./cvstatic-header-mobile.component.css"]
 }) export class CVStaticHeaderMobile{
 	
 	@Input()

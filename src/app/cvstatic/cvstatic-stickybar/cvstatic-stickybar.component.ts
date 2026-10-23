@@ -1,11 +1,13 @@
+import { NgFor, NgIf } from "@angular/common";
 import { Component } from "@angular/core";
-import { Card } from "src/model/card.model";
-import { CardsService } from "src/services/cards.service";
+import { Card } from "../../../model/card.model";
+import { CardsService } from "../../../services/cards.service";
 
 @Component({
-	selector:"cvstatic-stickybar",
-	templateUrl:"./cvstatic-stickybar.component.html",
-	styleUrls:['./cvstatic-stickybar.component.css']
+        selector:"cvstatic-stickybar",
+        imports:[NgFor, NgIf],
+        templateUrl:"./cvstatic-stickybar.component.html",
+        styleUrl:'./cvstatic-stickybar.component.css'
 })
 export class CVStaticStickyBar {
 
