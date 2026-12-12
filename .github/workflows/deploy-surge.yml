@@ -1,0 +1,57 @@
+name: Deploy su Surge
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Un solo upload alla volta sul dominio di produzione.
+concurrency:
+  group: surge-production
+  cancel-in-progress: false
+
+env:
+  SURGE_DOMAIN: psykefolio.surge.sh
+  SURGE_PROJECT: dist/psyke-folio
+
+jobs:
+  deploy:
+    name: Build e pubblicazione
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Configura Node.js
+        uses: actions/setup-node@v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Installa le dipendenze
+        run: npm ci
+
+      - name: Compila il sito
+        run: npm run build
+
+      - name: Pubblica su Surge
+        env:
+          SURGE_TOKEN: ${{ secrets.SURGE_TOKEN }}
+        shell: bash
+        run: |
+          if [[ -z "$SURGE_TOKEN" ]]; then
+            echo "::error::Configura il repository secret SURGE_TOKEN prima di pubblicare."
+            exit 1
+          fi
+          test -f "$SURGE_PROJECT/index.html"
+          npx --yes surge@0.58.1 "$SURGE_PROJECT" "$SURGE_DOMAIN"
+
+      - name: Link al sito pubblicato
+        run: echo "Sito pubblicato su https://${SURGE_DOMAIN}" >> "$GITHUB_STEP_SUMMARY"

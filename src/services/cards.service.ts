@@ -15,6 +15,7 @@ export class CardsService {
 			new PersonalData({key:"Twitter",value:"twitter.com/PsykeDady",halfcolumn:true, type:"link"}),
 			new PersonalData({key:"github",value:"github.com/PsykeDady",halfcolumn:true, type:"link"}),
 			new PersonalData({key:"Telegram",value:"t.me/PsykeDady", type:"link",halfcolumn:true}),
+			new PersonalData({key:"Sito principale",value:"psykeverse.surge.sh", type:"link",halfcolumn:true}),
 			PersonalData.EMPTY,
 			new PersonalData({key:"Stato attuale",value:"Stato attuale",type:"label"}),
 			new PersonalData({key:"Attuale Occupazione",value:"*Full Stack Developer* presso **Brainy Labs**"}),
