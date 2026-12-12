@@ -11,7 +11,7 @@ Visual identity: **light modern** (indigo accent `#5566c9`, soft surfaces, syste
 
 Budgets: initial 500kB warn/1MB err; **anyComponentStyle 2kB warn/4kB err** (component CSS >4kB FAILS build).
 `outputPath: {base: "dist/psyke-folio", browser: ""}` → flattens output (index.html at root). Keep for Capacitor/surge.
-`angular.json` styles order: **bootstrap → fork-awesome → src/styles.css** (global tokens override Bootstrap `--bs-*` vars).
+`angular.json` styles order: **bootstrap → @tabler/icons-webfont → src/styles.css** (global tokens override Bootstrap `--bs-*` vars).
 
 ## Flow
 `main.ts` `bootstrapApplication(AppComponent, appConfig)`
@@ -71,9 +71,9 @@ Card(title, icon, personal_data, printColumns=1, printBreakAfter=true)
 ## Edit recipes
 1. bio/name/desc → `personal-data.service.ts` (header keys = `name`, `description`)
 2. long texts → `model/string.constants.model.ts` (`StringConstant.*`)
-3. cards/items → `cards.service.ts`: `new Card("Title","fa fa-icon",[PersonalData...])`
+3. cards/items → `cards.service.ts`: `new Card("Title","ti ti-icon",[PersonalData...])`
 4. `updated` date → `cvstatic-header.component.ts`
-5. icons → ForkAwesome `fa fa-*` (Card arg2 / nav icon span)
+5. icons → Tabler Icons 3.56.0 `ti ti-*` (Card arg2 / nav icon span)
 6. colors/radii/shadows/fonts → `styles.css` `:root` tokens: `--bg-color`, `--surface`, `--surface-muted`, `--fg-color`, `--muted-color`, `--secondary-color`, `--secondary-light-color`, `--secondary-dark-color`, `--border-color`, `--radius-*`, `--shadow-*`, `--font-sans`, `--font-mono`
 7. header layout → `cvstatic-header.component.css`
 8. page breaks → `Card.printBreakAfter` (data) + `cvstatic.component.css` (`@media print` on `.cards > *`)
@@ -123,3 +123,10 @@ Skills card prints as **3 CSS columns** (`printColumns=3`), compact rows `name �
 3. screen desktop+mobile + print preview
 4. update `updated` if content changed
 5. don't commit `dist/`, `node_modules/`, `android/`
+
+## Aggiornamenti 2026-12-12
+- Formattazione: applicate le regole 8–9 di `/home/psykedady/Sviluppo/PsykeVerse/AGENTS.md` ai file modificati: due spazi, CSS con una dichiarazione per riga, template e TypeScript leggibili su più righe. `.editorconfig` ora imposta due spazi.
+- Icone: Tabler Icons webfont 3.56.0 sostituisce Fork Awesome. `Personal` include `icon?` e `iconSrc?`; le icone dei siti sono nei titoli, sopra i link. Logo P/v in `src/assets/psykeverse.svg`, reso con maschera CSS e `currentColor`.
+- Contatti: sezione Siti, ordine PsykeVerse, GitHub, Telegram, Twitter. Categoria AWS: Cloud.
+- Deploy: `.github/workflows/deploy-surge.yml`, push su main o avvio manuale; Node `.nvmrc`, build e Surge su psykefolio.surge.sh; necessario secret SURGE_TOKEN.
+- Correzione hobby responsive: il contenuto Markdown è dentro `.hobby-text`, unico elemento flex oltre al segno di spunta; link e testo mantengono il flusso inline. Spunta non comprimibile, testo a capo, chip con raggio 1rem per evitare forme ovali su più righe. Build verificata; restano warning budget bundle e CSS componente.

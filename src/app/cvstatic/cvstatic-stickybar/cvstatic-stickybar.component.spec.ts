@@ -8,7 +8,7 @@ describe('CVStaticStickyBar', () => {
   const service = new CardsService();
   const search = new SearchService(service);
   const bar = new CVStaticStickyBar(service, search);
-  const card = new Card('Esperienze Lavorative', 'fa fa-briefcase', []);
+  const card = new Card('Esperienze Lavorative', 'ti ti-briefcase', []);
 
   const addCardElement = (id: string, top: number): HTMLElement => {
     const el = document.createElement('div');
