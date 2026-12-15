@@ -33,7 +33,7 @@ export class CardsService {
       new PersonalData({ key: 'Siti', value: 'Siti', type: 'label' }),
       new PersonalData({
         key: 'Sito principale',
-        value: 'psykeverse.surge.sh',
+        value: 'psykeverse.pages.dev',
         type: 'link',
         halfcolumn: true,
         iconSrc: 'assets/psykeverse.svg',
